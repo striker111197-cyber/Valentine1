@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(#ffb6c1, #ffc0cb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', cursive;
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1 {
+    color: #b30059;
+    font-size: 1.8rem;
+  }
+
+  .buttons {
+    margin-top: 30px;
+    position: relative;
+    height: 150px;
+  }
+
+  button {
+    padding: 14px 26px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #ff0066;
+    color: white;
+    z-index: 2;
+  }
+
+  #no {
+    background: white;
+    color: #ff0066;
+    position: absolute;
+    left: 50%;
+    top: 70px;
+    transform: translateX(-50%);
+  }
+
+  #celebration {
+    display: none;
+  }
+
+  img {
+    width: 85%;
+    max-width: 300px;
+    margin-top: 20px;
+    border-radius: 15px;
+  }
+
+  .quote {
+    font-size: 1.4rem;
+    color: #800040;
+    margin-top: 15px;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="proposal">
+  <h1>Hey Manali 💕<br>Would you like to be my Valentine forever?</h1>
+
+  <div class="buttons">
+    <button id="yes">YES 💖</button>
+    <button id="no">NO 😜</button>
+  </div>
+</div>
+
+<div class="container" id="celebration">
+  <h1>🎆 I KNEW IT 🎆</h1>
+  <img src="https://i.imgur.com/8Km9tLL.png" alt="Couple">
+  <div class="quote">I knew you would say yes ❤️</div>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const proposal = document.getElementById("proposal");
+const celebration = document.getElementById("celebration");
+
+function moveNoButton() {
+  const container = document.querySelector(".buttons");
+  const maxX = container.offsetWidth - noBtn.offsetWidth;
+  const maxY = container.offsetHeight - noBtn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("touchstart", moveNoButton);
+noBtn.addEventListener("mouseover", moveNoButton);
+
+yesBtn.addEventListener("click", () => {
+  proposal.style.display = "none";
+  celebration.style.display = "block";
+  startFireworks();
+});
+
+// Fireworks
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function startFireworks() {
+  setInterval(() => {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height / 2;
+    for (let i = 0; i < 60; i++) {
+      ctx.beginPath();
+      ctx.arc(x, y, 2, 0, Math.PI * 2);
+      ctx.fillStyle = `hsl(${Math.random()*360},100%,50%)`;
+      ctx.fill();
+    }
+  }, 250);
+}
+</script>
+
+</body>
+</html>
